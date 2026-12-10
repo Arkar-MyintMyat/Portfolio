@@ -2,7 +2,7 @@
 
 ![Arkar Myint Myat: Software Engineering, University of Oulu](assets/og-image.png)
 
-My personal portfolio. I'm a software engineering student at the University of Oulu, working on backend systems, applied AI/ML and security. The site presents six projects, each with its own case study covering the problem, my contribution, the technical decisions and the results.
+My personal portfolio. I'm a software engineering student at the University of Oulu, working on backend systems, applied AI/ML and security. The site presents seven projects, each with its own case study covering the problem, my contribution, the technical decisions and the results.
 
 **Live site:** [arkar-myint-myat.vercel.app](https://arkar-myint-myat.vercel.app)
 
@@ -11,6 +11,7 @@ My personal portfolio. I'm a software engineering student at the University of O
 | Project | Area | Highlights |
 |---|---|---|
 | [Stakes by Kaleva](projects/stakes.html) | Full stack · AI | 2nd place at JunctionX Oulu 2026. Season simulation after every goal; AI stories checked by code |
+| [Green Lean Copilot](projects/green-lean-copilot.html) | Agentic AI | Seven agents turn factory IoT data into a lean and energy plan; every figure checked by code |
 | [ML-KEM Legacy Modernization](projects/ml-kem.html) | Security · Backend | Post-quantum key establishment for a legacy IoT system; 142 automated tests |
 | [Transformer from Scratch](projects/transformer.html) | AI / ML | "Attention Is All You Need" in plain PyTorch, English → Burmese |
 | [Explainable Heart Disease Risk](projects/heart-disease.html) | Machine learning | Bachelor's thesis: SHAP and LIME; 0.950 ROC-AUC |
@@ -33,6 +34,7 @@ Plain **HTML, CSS and JavaScript**. No framework, no build step, no dependencies
 ```
 index.html                 Homepage: intro, about me, skills, projects, contact
 projects/                  One case-study page per project
+demos/                     Static project demos (green-lean-copilot: replay of a recorded run)
 assets/
   css/styles.css           All styles; design tokens (colours, type, spacing) at the top
   js/main.js               Theme toggle, mobile menu, section highlighting, lightbox, copy email
