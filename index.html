@@ -142,7 +142,7 @@
       <div class="skill"><h3>Machine learning &amp; AI</h3><ul class="tags"><li class="tag">PyTorch</li><li class="tag">TensorFlow</li><li class="tag">scikit-learn</li><li class="tag">SHAP / LIME</li><li class="tag">LLM integration</li><li class="tag">Multi-agent systems</li><li class="tag">Google ADK</li><li class="tag">LiteLLM</li><li class="tag">RAG</li><li class="tag">MCP</li></ul></div>
       <div class="skill"><h3>Frontend &amp; mobile</h3><ul class="tags"><li class="tag">React</li><li class="tag">React Native</li><li class="tag">Expo</li><li class="tag">Angular</li><li class="tag">HTML / CSS</li></ul></div>
       <div class="skill"><h3>Databases</h3><ul class="tags"><li class="tag">Supabase</li><li class="tag">PostgreSQL</li><li class="tag">MySQL</li><li class="tag">MongoDB</li></ul></div>
-      <div class="skill"><h3>DevOps &amp; testing</h3><ul class="tags"><li class="tag">Git</li><li class="tag">GitHub Actions</li><li class="tag">CI/CD</li><li class="tag">Docker</li><li class="tag">Kubernetes</li><li class="tag">pytest</li><li class="tag">GitLab</li><li class="tag">Jira</li></ul></div>
+      <div class="skill"><h3>DevOps &amp; testing</h3><ul class="tags"><li class="tag">Git</li><li class="tag">GitHub Actions</li><li class="tag">CI/CD</li><li class="tag">Docker</li><li class="tag">Kubernetes / OpenShift</li><li class="tag">MQTT</li><li class="tag">pytest</li><li class="tag">GitLab</li><li class="tag">Jira</li></ul></div>
       <div class="skill"><h3>Security</h3><ul class="tags"><li class="tag">ML-KEM-768</li><li class="tag">AES-256-GCM</li><li class="tag">Dependency scanning</li></ul></div>
     </div>
   </section>
@@ -288,6 +288,17 @@
     </div>
     <div class="grid-3">
       <article class="pcard">
+        <div class="frame frame-sm"><div class="frame-media"><img src="assets/projects/eeg-workload/thumb.webp" width="940" height="529" loading="lazy" alt="Architecture of the EEG Workload Monitor: an EEG replayer sends data over MQTT with TLS to a broker on Rahti, where quality, workload, alert, storage, API and dashboard services process it" data-label="Thumbnail: EEG Workload Monitor architecture"></div></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>Cloud · Microservices</span></div>
+          <h4><a href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">EEG Workload Monitor</a></h4>
+          <p>Nine Docker microservices stream EEG over TLS-encrypted MQTT, check signal quality, estimate mental workload in real time and show it on a live dashboard.</p>
+          <p class="result">Runs locally with <b>Docker Compose</b> and on <b>CSC Rahti</b> (OpenShift)</p>
+          <div class="pcard-foot"><ul class="tags"><li class="tag">Docker</li><li class="tag">OpenShift</li><li class="tag">MQTT</li><li class="tag">FastAPI</li><li class="tag">PostgreSQL</li></ul>
+            <div class="links"><a href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">Demo ↗</a></div></div>
+        </div>
+      </article>
+      <article class="pcard">
         <div class="frame frame-sm"><div class="frame-media"><img src="assets/projects/heart-disease/thumb.webp" width="940" height="529" loading="lazy" alt="SHAP beeswarm plot: ca, cp, thal and oldpeak have the largest effect on the disease prediction" data-label="Thumbnail: SHAP beeswarm, top features"></div></div>
         <div class="pcard-body">
           <div class="pcard-top"><span>Machine Learning</span><span>Bachelor's thesis</span></div>
@@ -296,6 +307,17 @@
           <p class="result"><b>0.950</b> ROC-AUC · <b>90.5%</b> recall (test set)</p>
           <div class="pcard-foot"><ul class="tags"><li class="tag">scikit-learn</li><li class="tag">SHAP</li><li class="tag">LIME</li></ul>
             <div class="links"><a href="https://oulurepo.oulu.fi/handle/10024/63492" target="_blank" rel="noopener">Thesis ↗</a><a href="https://github.com/Arkar-MyintMyat/Heartdisease_riskprediction_experiment" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="frame frame-sm"><div class="frame-media"><img src="assets/projects/shared-twin/thumb.webp" width="940" height="529" loading="lazy" alt="Architecture of the Shared Intelligence Twin: Raspberry Pi sensor nodes from three groups publish over MQTT to a Jetson Nano orchestrator running a local Qwen 2.5 model and a live dashboard" data-label="Thumbnail: Shared Intelligence Twin architecture"></div></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>Edge AI · IoT</span></div>
+          <h4><a href="https://youtube.com/shorts/eJ0lfCLQUds" target="_blank" rel="noopener">Shared Intelligence Twin</a></h4>
+          <p>A group digital twin: Raspberry Pi sensor nodes from three groups send occupancy data over MQTT to a Jetson Nano, which combines it by majority vote and classifies it with a small local LLM.</p>
+          <p class="result">Chose <b>Qwen 2.5 (1.5B)</b> after comparing small LLMs on the Jetson Nano</p>
+          <div class="pcard-foot"><ul class="tags"><li class="tag">Python</li><li class="tag">MQTT</li><li class="tag">Jetson Nano</li><li class="tag">Ollama</li></ul>
+            <div class="links"><a href="https://youtube.com/shorts/eJ0lfCLQUds" target="_blank" rel="noopener">Demo ↗</a></div></div>
         </div>
       </article>
       <article class="pcard">
