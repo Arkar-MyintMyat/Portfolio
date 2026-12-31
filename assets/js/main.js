@@ -176,24 +176,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  /* ---------- Portrait follows the cursor slightly (desktop mouse only) ---------- */
-  var portrait = document.querySelector(".portrait img");
-  var fineHover = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (portrait) {
-    var frame = 0, px = 0, py = 0;
-    document.addEventListener("pointermove", function (e) {
-      if (!fineHover.matches || calm.matches) return;
-      px = (e.clientX / window.innerWidth - 0.5) * 2;
-      py = (e.clientY / window.innerHeight - 0.5) * 2;
-      if (!frame) frame = requestAnimationFrame(function () {
-        frame = 0;
-        portrait.style.transform = "translate(" + (px * 6).toFixed(1) + "px," + (py * 6).toFixed(1) + "px)";
-      });
-    });
-    document.documentElement.addEventListener("mouseleave", function () { portrait.style.transform = ""; });
-  }
-
   /* ---------- Fade sections and projects in once as they come into view ---------- */
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var revealIO = new IntersectionObserver(function (entries) {

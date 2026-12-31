@@ -765,7 +765,6 @@ html,body{overflow-x:clip}
   .js .side-inner > :nth-child(4),.js .cs-hero-head > :nth-child(4),.js .cs-hero > .tldr{animation-delay:.24s}
   .js .side-inner > :nth-child(5),.js .cs-hero > .cs-meta{animation-delay:.32s}
   .js .side-inner > :nth-child(n+6),.js .cs-hero > .shot{animation-delay:.4s}
-  .portrait img{transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
 }
 
 /* 22. Scroll reveal --------------------------------------------------------- */
@@ -870,3 +869,16 @@ html,body{overflow-x:clip}
 .notfound h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.04em}
 .notfound > p:not(.notfound-code){margin:0;max-width:34rem;color:var(--text-2);font-size:var(--fs-lg)}
 .notfound .btn-row{margin-top:var(--space-3)}
+
+/* 27. Status card beside the portrait ---------------------------------------- */
+.status-card{display:grid;justify-items:start;gap:.35rem;min-width:0;padding:.95rem 1.1rem 1rem;border:1px solid var(--line-strong);border-radius:var(--radius-lg);
+  background:var(--surface);box-shadow:var(--shadow-sm);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.status-card:hover{border-color:var(--accent-line);text-decoration:none}
+.status-card .availability{margin:0;font-size:.95rem;font-weight:600;line-height:1.4;color:var(--text)}
+.status-card .status-place{font-size:var(--fs-sm);color:var(--text-3)}
+.status-card .status-cta{display:flex;justify-self:stretch;align-items:center;gap:.4rem;margin-top:.5rem;padding-top:.65rem;border-top:1px solid var(--line);
+  font-size:var(--fs-sm);font-weight:600;color:var(--accent)}
+.status-card .status-cta span{transition:transform .15s ease}
+.status-card:hover .status-cta span,.status-card:focus-visible .status-cta span{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.status-card,.status-card .status-cta span{transition:none}}
+.nowrap{white-space:nowrap}
