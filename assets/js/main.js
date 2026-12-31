@@ -194,6 +194,19 @@
     document.documentElement.addEventListener("mouseleave", function () { portrait.style.transform = ""; });
   }
 
+  /* ---------- Fade sections and projects in once as they come into view ---------- */
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    document.querySelectorAll(".home-main .section-head, .feature, .pcard, .skill, .contact, .cs-section").forEach(function (el) {
+      el.classList.add("reveal");
+      revealIO.observe(el);
+    });
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

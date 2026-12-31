@@ -35,6 +35,7 @@
   --hero-wash:none;
 
   --sans:"Geist", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
   --mono:"Geist Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   --myanmar:"Noto Sans Myanmar", "Padauk", "Myanmar Text", sans-serif;
 
@@ -822,4 +823,27 @@ html,body{overflow-x:clip}
   .js .side-inner > :nth-child(5),.js .cs-hero > .cs-meta{animation-delay:.32s}
   .js .side-inner > :nth-child(n+6),.js .cs-hero > .shot{animation-delay:.4s}
   .portrait img{transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+}
+
+/* 22. Character: editorial serif, numbered projects, scroll reveal -------------
+   One serif for big headings and a single italic phrase; everything else stays in Geist. */
+.section-head h2,.contact h2,.cs-section > h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.section-head h2{font-size:clamp(2.6rem, 5vw, 3.75rem)}
+.cs-section > h2{font-size:clamp(2.1rem, 3.6vw, 2.75rem)}
+.contact h2{font-size:clamp(2.4rem, 4.6vw, 3.5rem);max-width:17ch}
+.contact h2 em,.hero-headline .accent{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.hero-headline .accent{font-size:1.14em;line-height:1}
+
+/* projects read as a numbered index: 01 · category · year */
+.featured{counter-reset:proj}
+.feature{counter-increment:proj}
+.feature-top::before{content:counter(proj, decimal-leading-zero);font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--text);margin-right:.6rem}
+.feature h3{font-size:clamp(1.8rem, 3.2vw, 2.4rem)}
+.feature-lead h3{font-size:clamp(2.1rem, 3.8vw, 2.8rem)}
+.feature-media .frame-media img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+
+/* sections and projects fade in once as they come into view */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.is-in{opacity:1;transform:none}
 }
