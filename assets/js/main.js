@@ -149,7 +149,7 @@
     }
     // If the clipboard is blocked, select the visible address so it can be copied by hand.
     function selectText() {
-      var val = btn.parentNode.querySelector(".val");
+      var val = btn.parentNode.querySelector(".val") || document.querySelector(".contact .val");
       if (!val) return;
       var range = document.createRange();
       range.selectNodeContents(val);

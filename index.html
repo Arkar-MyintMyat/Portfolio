@@ -17,7 +17,7 @@
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/main.js" defer></script>
   <script>
@@ -102,14 +102,29 @@
     <div class="section-head">
       <h2 id="about-title">About me</h2>
     </div>
+    <div class="glance">
+      <dl class="glance-facts">
+        <div><dt>Looking for</dt><dd>Internships, working-student and junior roles in software engineering, backend and AI</dd></div>
+        <div><dt>Studying</dt><dd>BSc + MSc in Software Engineering and Information Systems, fourth year</dd></div>
+        <div><dt>Based in</dt><dd>Oulu, Finland</dd></div>
+      </dl>
+      <ul class="glance-stats" aria-label="In numbers">
+        <li><b>9</b><span>projects, each with a case study</span></li>
+        <li><b>2nd</b><span>place at JunctionX Oulu 2026</span></li>
+        <li><b>1</b><span>game released on Steam</span></li>
+        <li><b>3</b><span>languages: English, Burmese and Finnish</span></li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn btn-primary has-tip" type="button" data-copy="Arkarmyt999@gmail.com" aria-label="Copy email address">Copy my email<span class="copy-tip" role="status" aria-live="polite"></span></button>
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn" href="https://linkedin.com/in/arkar-myint-myat07" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/Arkar-MyintMyat" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
     <div class="about-grid">
       <div class="about-text">
         <p>I'm studying in the combined <strong>Bachelor's and Master's programme in Software Engineering and Information Systems</strong> at the University of Oulu. I want to build products end to end: the interface people use, the APIs and data behind it, and AI features that are measured and checked rather than just trusted. My projects range from a React Native health app and a live sports app to a multi-agent AI system and a post-quantum security upgrade for a legacy IoT system.</p>
-        <p>I like taking an idea from a paper or a spec and turning it into a working prototype: evaluating the algorithms, measuring the results and documenting the trade-offs along the way. I'm looking for internships, working-student or junior roles where I can build products with a team.</p>
-        <ul class="proof" aria-label="Highlights">
-      <li><b>2nd place</b><span>JunctionX Oulu 2026, Kaleva Media challenge</span></li>
-      <li><b>On Steam</b><span>King of Cards, shipped with a team of three</span></li>
-    </ul>
+        <p>I like taking an idea from a paper or a spec and turning it into a working prototype: evaluating the algorithms, measuring the results and documenting the trade-offs along the way.</p>
       </div>
       <div class="side-block">
         <h3 class="label">How I work</h3>
@@ -122,6 +137,7 @@
           <li><span class="when">Nov 2024</span><h3>Shipped a game on Steam: King of Cards</h3><p>Unity game built with a team of three. <a href="projects/king-of-cards.html">Case study</a></p></li>
           <li><span class="when">Mar – May 2024</span><h3>Student Representative, OfferHolder Hub</h3><p>Produced videos for prospective international students. <a href="https://youtu.be/lR3sSJ2xziI" target="_blank" rel="noopener">Watch ↗</a></p></li>
         </ol>
+        <a class="text-link" href="assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener">View full résumé <span aria-hidden="true">↗</span></a>
         <h3 class="label">Languages</h3>
         <div class="langs"><div><b>English</b><span>Fluent</span></div><div><b>Burmese</b><span>Native</span></div><div><b>Finnish</b><span>Basic (A1.3)</span></div></div>
       </div>
@@ -334,6 +350,7 @@
 
     <div class="more-head">
       <h3>More projects</h3>
+      <a class="text-link" href="archive.html">View all projects <span aria-hidden="true">→</span></a>
     </div>
     <div class="grid-3">
       <article class="pcard">
@@ -363,23 +380,15 @@
 
   <!-- ============================== CONTACT ============================== -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div>
-      <h2 id="contact-title">Let's build <em>something</em> together.</h2>
-      <p>I'm happy to hear about software engineering, backend or AI/ML opportunities, or to talk through any of these projects in more depth.</p>
+    <h2 id="contact-title">Let's connect</h2>
+    <p>I'm open to internships, working-student and junior roles in software engineering, backend and AI, and happy to talk through any of these projects in more depth.</p>
+    <a class="contact-mail val" href="mailto:Arkarmyt999@gmail.com">Arkarmyt999@gmail.com</a>
+    <div class="btn-row">
+      <button class="btn btn-primary has-tip" type="button" data-copy="Arkarmyt999@gmail.com" aria-label="Copy email address">Copy email<span class="copy-tip" role="status" aria-live="polite"></span></button>
+      <a class="btn" href="https://linkedin.com/in/arkar-myint-myat07" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://github.com/Arkar-MyintMyat" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
-    <ul class="contact-list">
-      <li class="has-copy">
-        <a href="mailto:Arkarmyt999@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email<span class="val">Arkarmyt999@gmail.com</span></a>
-        <button class="copy-btn" type="button" data-copy="Arkarmyt999@gmail.com" aria-label="Copy email address" title="Copy email address">
-          <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span class="copy-tip" role="status" aria-live="polite"></span>
-        </button>
-      </li>
-      <li><a href="https://linkedin.com/in/arkar-myint-myat07" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn<span class="val">arkar-myint-myat07</span></a></li>
-      <li><a href="https://github.com/Arkar-MyintMyat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub<span class="val">Arkar-MyintMyat</span></a></li>
-      <li><a href="assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)<span class="val">View</span></a></li>
-    </ul>
   </section>
   </div><!-- /.home-main -->
 </div><!-- /.home -->

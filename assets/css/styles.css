@@ -35,7 +35,6 @@
   --hero-wash:none;
 
   --sans:"Geist", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
   --mono:"Geist Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   --myanmar:"Noto Sans Myanmar", "Padauk", "Myanmar Text", sans-serif;
 
@@ -825,19 +824,12 @@ html,body{overflow-x:clip}
   .portrait img{transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
 }
 
-/* 22. Character: editorial serif, numbered projects, scroll reveal -------------
-   One serif for big headings and a single italic phrase; everything else stays in Geist. */
-.section-head h2,.contact h2,.cs-section > h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
-.section-head h2{font-size:clamp(2.6rem, 5vw, 3.75rem)}
-.cs-section > h2{font-size:clamp(2.1rem, 3.6vw, 2.75rem)}
-.contact h2{font-size:clamp(2.4rem, 4.6vw, 3.5rem);max-width:17ch}
-.contact h2 em,.hero-headline .accent{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
-.hero-headline .accent{font-size:1.14em;line-height:1}
+/* 22. Numbered projects and scroll reveal ----------------------------------- */
 
 /* projects read as a numbered index: 01 · category · year */
 .featured{counter-reset:proj}
 .feature{counter-increment:proj}
-.feature-top::before{content:counter(proj, decimal-leading-zero);font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--text);margin-right:.6rem}
+.featured .feature-top::before{content:counter(proj, decimal-leading-zero);font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--text);margin-right:.6rem}
 .feature h3{font-size:clamp(1.8rem, 3.2vw, 2.4rem)}
 .feature-lead h3{font-size:clamp(2.1rem, 3.8vw, 2.8rem)}
 .feature-media .frame-media img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -846,4 +838,87 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:no-preference){
   .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
   .js .reveal.is-in{opacity:1;transform:none}
+}
+
+/* 23. "At a glance" card and the closing contact block ------------------------ */
+.glance{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-sm);
+  padding:clamp(1.25rem, 3vw, 1.75rem);display:grid;gap:var(--space-5);margin-bottom:var(--space-7)}
+.glance-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.glance-facts div{border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-3) var(--space-4);display:grid;gap:.2rem;align-content:start}
+.glance-facts dt{font-size:.8rem;font-weight:500;color:var(--text-3)}
+.glance-facts dd{margin:0;font-size:var(--fs-sm);font-weight:500;line-height:1.45;color:var(--text)}
+.glance-stats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+.glance-stats li{display:grid;gap:.15rem;align-content:start}
+.glance-stats b{font-size:clamp(1.8rem, 3vw, 2.3rem);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.glance-stats span{font-size:.85rem;line-height:1.4;color:var(--text-2)}
+@media (max-width:640px){
+  .glance-facts{grid-template-columns:minmax(0,1fr)}
+  .glance-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-5)}
+}
+.has-tip{position:relative}
+.has-tip.is-copied{background:#16a34a;color:#fff}
+
+.contact,.home-main .contact{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);justify-items:start;
+  background:var(--text);color:var(--bg);border:0;box-shadow:var(--shadow);overflow:visible;padding:clamp(1.75rem, 5vw, 3.25rem)}
+.contact h2{font-size:clamp(2.4rem, 5vw, 3.6rem);letter-spacing:-.04em;color:inherit}
+.contact p{margin:0;max-width:34rem;color:color-mix(in srgb, var(--bg) 72%, var(--text))}
+.contact-mail{font-size:clamp(1.25rem, 3.2vw, 2rem);font-weight:600;letter-spacing:-.02em;color:inherit;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb, var(--bg) 40%, transparent);
+  overflow-wrap:anywhere;margin-top:var(--space-2)}
+.contact-mail:hover{color:inherit;text-decoration-color:currentColor}
+.contact .btn-row{margin-top:var(--space-2)}
+.contact .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb, var(--bg) 35%, transparent);box-shadow:none}
+.contact .btn:hover{border-color:var(--bg)}
+.contact .btn-primary{background:var(--bg);color:var(--text);border-color:transparent}
+.contact .btn-primary:hover{background:color-mix(in srgb, var(--bg) 85%, var(--text))}
+.contact .copy-tip{background:var(--bg);color:var(--text)}
+
+/* 24. Ideas from Brittany Chiang's portfolio ---------------------------------
+   Line markers in the section menu, a date column in the timeline,
+   and an "All projects" archive table. */
+@media (min-width:1100px){
+  .side-nav ol,.cs-side .toc ol{margin-left:0}
+  .side-nav a,.cs-side .toc a{display:flex;align-items:center;gap:1rem;padding:.55rem 0;background:none;border-radius:0}
+  .side-nav a::before,.cs-side .toc a::before{content:"";flex:none;width:2rem;height:1px;background:currentColor;opacity:.6;
+    transition:width .25s ease, opacity .25s ease}
+  .side-nav a:hover,.cs-side .toc a:hover{background:none;color:var(--text)}
+  .side-nav a:hover::before,.cs-side .toc a:hover::before{width:3.5rem;opacity:1}
+  .side-nav a.is-active,.cs-side .toc a.is-active{background:none;color:var(--text)}
+  .side-nav a.is-active::before,.cs-side .toc a.is-active::before{width:4.5rem;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.side-nav a::before,.cs-side .toc a::before{transition:none}}
+
+/* timeline: dates on the left, details on the right */
+.timeline{border-left:0;margin-left:0;gap:var(--space-5)}
+.timeline li{padding:0;grid-template-columns:7.5rem minmax(0,1fr);column-gap:var(--space-4);row-gap:.15rem}
+.timeline li::before{display:none}
+.timeline .when{grid-row:1 / span 2;padding-top:.15rem;font-family:var(--sans)}
+.timeline h3,.timeline p{grid-column:2}
+@media (max-width:480px){.timeline li{grid-template-columns:minmax(0,1fr)}.timeline .when{grid-row:auto}.timeline h3,.timeline p{grid-column:1}}
+.text-link{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--fs-sm);font-weight:600;color:var(--text)}
+.text-link:hover{color:var(--accent);text-decoration:none}
+.side-block .text-link{margin-top:var(--space-4)}
+
+/* archive page */
+.archive{padding-block:var(--space-7) var(--space-9)}
+.archive-head{display:grid;gap:var(--space-3);margin:var(--space-6) 0 var(--space-6)}
+.archive-head h1{font-size:var(--fs-4xl);letter-spacing:-.04em}
+.archive-head p{color:var(--text-2);font-size:var(--fs-lg);max-width:40rem}
+.archive-table td{vertical-align:top;padding-block:.95rem}
+.archive-table .a-year{color:var(--text-3)}
+.archive-table .a-name{white-space:normal;min-width:12rem}
+.archive-table .a-name a{font-weight:600;color:var(--text)}
+.archive-table .a-name a:hover{color:var(--accent)}
+.archive-table td.a-made{white-space:normal;color:var(--text-2);min-width:10rem}
+.archive-table td.a-built{white-space:normal;color:var(--text-2);font-family:var(--mono);font-size:.75rem;line-height:1.6;min-width:12rem}
+.archive-table .a-links{white-space:normal}
+.archive-table .a-links a{display:inline-block;margin-right:.75rem;white-space:nowrap;color:var(--text-2);font-weight:500}
+.archive-table .a-links a:hover{color:var(--accent)}
+.archive-table tbody tr{transition:background-color .15s}
+.archive-table tbody tr:hover{background:var(--surface-2)}
+@media (max-width:760px){
+  .archive-table .a-made,.archive-table .a-built{display:none}
+  .archive-table .a-name{min-width:0}
+  .archive-table th,.archive-table td{padding-inline:.7rem}
+  .archive-table .a-links a{display:block;margin:0 0 .25rem}
 }

@@ -35,6 +35,7 @@ Plain **HTML, CSS and JavaScript**. No framework, no build step, no dependencies
 
 ```
 index.html                 Homepage: intro, about me, skills, projects, contact
+archive.html               All projects in one table (year, made at, built with, links)
 projects/                  One case-study page per project
 demos/                     Static project demos (green-lean-copilot: replay of a recorded run)
 assets/
