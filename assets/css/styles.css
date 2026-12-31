@@ -827,9 +827,9 @@ html,body{overflow-x:clip}
 }
 
 /* 25. Portrait frame, open contact ending, skills as rows -------------------- */
-.home-side .portrait{position:relative;isolation:isolate;margin:0 10px 10px 0}
-.home-side .portrait::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
-  background:var(--accent-bg);border:1px solid var(--accent-line);transform:translate(10px, 10px)}
+.home-side .portrait{position:relative;isolation:isolate;margin:8px}
+.home-side .portrait::before{content:"";position:absolute;inset:-8px;border-radius:50%;z-index:-1;
+  background:var(--accent-bg);border:1px solid var(--accent-line)}
 .home-side .portrait img{border:1px solid var(--line-strong);background:var(--surface);padding:5px;box-shadow:var(--shadow-sm)}
 .side-id-text .availability{font-size:.95rem;font-weight:600;color:var(--text);line-height:1.4}
 .side-id-text .hero-meta{font-size:var(--fs-sm);color:var(--text-3)}
