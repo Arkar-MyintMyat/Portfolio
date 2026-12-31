@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EEG Workload Monitor · Arkar Myint Myat</title>
+<meta name="description" content="Case study: nine Docker microservices that stream EEG over TLS-encrypted MQTT, check signal quality, estimate mental workload in real time and show it on a live dashboard, running locally and on CSC Rahti (OpenShift).">
+<meta name="theme-color" content="#0a0f1a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EEG Workload Monitor · Case study">
+<meta property="og:description" content="Case study: nine Docker microservices that stream EEG over TLS-encrypted MQTT, check signal quality, estimate mental workload in real time and show it on a live dashboard, running locally and on CSC Rahti (OpenShift).">
+<meta property="og:url" content="https://arkar-myint-myat.vercel.app/projects/eeg-workload.html">
+<meta property="og:image" content="https://arkar-myint-myat.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237ea6ff'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2308111f'%3EAM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script src="../assets/js/main.js" defer></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="page-cs">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+  <div class="nav-shell">
+    <a class="brand" href="../index.html" aria-label="Arkar Myint Myat, home"><span>Arkar Myint Myat</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="../assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/Arkar-MyintMyat" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a class="icon-btn" href="https://linkedin.com/in/arkar-myint-myat07" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-sm nav-cv" href="../assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  </div>
+</header>
+
+<div class="container cs-page">
+<aside class="cs-side" aria-label="Site">
+  <div class="cs-side-inner">
+    <a class="btn back-btn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</a>
+    <a class="side-brand" href="../index.html"><img src="../assets/img/arkar.webp" width="720" height="720" alt=""><span><b>Arkar Myint Myat</b><small>Software Engineering · Oulu</small></span></a>
+    <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#contribution">My contribution</a></li>
+          <li><a href="#implementation">Technical implementation</a></li>
+          <li><a href="#visuals">Architecture &amp; dashboard</a></li>
+          <li><a href="#decisions">Challenges &amp; decisions</a></li>
+          <li><a href="#results">Results &amp; lessons</a></li>
+        </ol>
+    </nav>
+    <div class="side-foot">
+      <a class="btn btn-primary btn-sm" href="../assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume</a>
+      <div class="side-icons">
+        <a class="icon-btn" href="https://github.com/Arkar-MyintMyat" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a class="icon-btn" href="https://linkedin.com/in/arkar-myint-myat07" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main id="main" class="cs-main">
+  <a class="btn back-btn back-btn-inline" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</a>
+
+  <header class="cs-hero">
+    <div class="cs-hero-head">
+      <div class="feature-top"><span class="badge">Cloud · Microservices</span><span class="badge">Course project · Software-Defined Systems</span></div>
+      <h1>EEG Workload Monitor</h1>
+      <p class="lede">A microservice system that streams EEG recordings of software engineers, checks the signal quality every second, estimates mental workload in real time, raises alerts and shows everything on a live dashboard. It runs fully on one machine with Docker Compose, or split between a laptop (the EEG source) and CSC Rahti, an OpenShift cloud.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://eeg-dashboard-amyintmy.2.rahtiapp.fi/" target="_blank" rel="noopener">Live Dashboard <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">Video Demo <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <dl class="tldr" aria-label="Summary">
+      <div class="tldr-item"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Problem</dt><dd>EEG is a continuous, noisy sensor stream with no workload labels, and one program that does everything is hard to change, restart or move to the cloud.</dd></div>
+      <div class="tldr-item"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>What I built</dt><dd>Nine Docker services, seven of them my own code, that only share MQTT topics, a REST API and a database, deployed with Docker Compose and on Rahti.</dd></div>
+      <div class="tldr-item"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Result</dt><dd><strong>Runs locally and on OpenShift</strong>, with TLS from the laptop to the cloud, and any processing service can be stopped and restarted without touching the others.</dd></div>
+    </dl>
+    <dl class="cs-meta">
+      <div><dt>My role</dt><dd>Design, all seven services, Docker and Rahti deployment</dd></div>
+      <div><dt>Team</dt><dd>Individual project</dd></div>
+      <div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div>
+      <div><dt>Stack</dt><dd>Python, MQTT (Mosquitto), NumPy, FastAPI, PostgreSQL, nginx, Docker, OpenShift</dd></div>
+    </dl>
+    <figure class="shot">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span>eeg-dashboard-amyintmy.2.rahtiapp.fi</span></div>
+        <div class="frame-media"><img src="../assets/projects/eeg-workload/cover.webp" width="1600" height="900" alt="EEG Workload Monitor dashboard on Rahti: workload level low, workload index 10, engagement 0.403, signal quality 100%, a workload index chart coloured by level, a grid of 14 EEG channels and a list of alerts" data-label="Hero: the live dashboard running on Rahti" data-zoom></div>
+      </div>
+    </figure>
+  </header>
+
+    <div class="cs-content">
+      <section class="cs-section" id="problem" aria-labelledby="h-problem">
+        <h2 id="h-problem">Problem</h2>
+        <div class="prose">
+          <p class="lead-in">The course final project was a dockerised application split into microservices that talk to each other, both on a local machine and on Rahti, CSC's managed Kubernetes (OpenShift). The grade was about how the services communicate, not about the frontend.</p>
+          <p>I used the course's EEG dataset: recordings of software engineers made at the University of Oulu, <strong>six sessions, 14 channels, 256 samples per second</strong>. EEG fits a microservice design well because it is a continuous stream, but it is also messy. Electrodes go flat, movement adds large spikes, and the dataset has <strong>no workload labels</strong>, so there is nothing to train a model on.</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="solution" aria-labelledby="h-solution">
+        <h2 id="h-solution">Solution</h2>
+        <div class="prose"><p>A pipeline of small services, each with one job. The recording is replayed as if it came from a live headset, cleaned, turned into a workload level, checked for alert conditions and stored. The services never call each other directly.</p></div>
+        <ul class="features-list">
+          <li><b>Real-time replay</b><span>The replayer streams the CSV recordings at 256 Hz, 32 samples per message, over MQTT with TLS. <code>SPEED</code> replays faster for demos.</span></li>
+          <li><b>Quality before workload</b><span>Every second, flat (&lt; 1 µV), noisy (&gt; 150 µV) and interpolated channels are marked and left out, and a quality score is published.</span></li>
+          <li><b>Workload without labels</b><span>Band power from an FFT gives an engagement index β/(α+θ), compared with each person's own first 60 seconds: low, medium or high.</span></li>
+          <li><b>Alerts on sustained states</b><span>15 seconds of high workload or 5 seconds of poor signal raise an alert, with a 60-second cooldown and an optional Discord or Slack webhook.</span></li>
+          <li><b>History through one API</b><span>Only the storage service writes to PostgreSQL and only the FastAPI service reads from it, so the dashboard and anyone else get results from one place.</span></li>
+          <li><b>Local or cloud</b><span>The same images run with Docker Compose or on Rahti from one manifest; in the split setup only the replayer stays on the laptop.</span></li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="contribution" aria-labelledby="h-contribution">
+        <h2 id="h-contribution">My contribution</h2>
+        <div class="role-card me">
+          <h3>Individual project: everything below is my work</h3>
+          <ul>
+            <li>Designed the <strong>architecture</strong>: nine services, the MQTT topic layout (<code>raw</code>, <code>clean</code>, <code>quality</code>, <code>workload</code>, <code>alerts</code>) and which service owns which data.</li>
+            <li>Wrote the <strong>seven custom services</strong> in Python: replayer, quality checker, workload service, alert service, storage service, FastAPI service and the dashboard page.</li>
+            <li>Chose the <strong>signal-processing rules</strong> from the data: quality thresholds, FFT band powers, the engagement index, a personal baseline and smoothing.</li>
+            <li>Set up <strong>TLS for MQTT</strong> with my own certificate authority, so the laptop verifies the broker on Rahti instead of connecting insecurely.</li>
+            <li>Wrote the <strong>Docker Compose</strong> files (full local stack and edge-only) and one <strong>OpenShift manifest</strong> with Deployments, Services, Routes, Secrets, ConfigMaps and a persistent volume.</li>
+          </ul>
+        </div>
+        <div class="prose"><p>The off-the-shelf parts are Eclipse Mosquitto as the broker, the sclorg PostgreSQL 16 image and an unprivileged nginx image, all configured by me.</p></div>
+      </section>
+
+      <section class="cs-section" id="implementation" aria-labelledby="h-impl">
+        <h2 id="h-impl">Technical implementation</h2>
+        <div class="diagram" role="img" aria-label="Data flow. Row 1: EEG dataset, then the replayer on the laptop, which sends raw data over MQTT with TLS to the Mosquitto broker, then the quality checker, then the workload service. Row 2: the alert service and the storage service read workload and quality, the storage service writes to PostgreSQL, the FastAPI service reads it and the dashboard shows it.">
+          <p class="diagram-title">Data flow (every arrow goes through the broker, the API or the database)</p>
+          <div class="flow">
+            <div class="node"><b>EEG dataset</b><small>6 sessions · 14 channels · 256 Hz</small></div>
+            <div class="edge"><small>CSV</small></div>
+            <div class="node mine"><b>eeg-replayer</b><small>laptop · real time</small></div>
+            <div class="edge"><small>MQTT · TLS</small></div>
+            <div class="node"><b>eeg-broker</b><small>Mosquitto · 8883 / route 443</small></div>
+            <div class="edge"><small>raw</small></div>
+            <div class="node mine"><b>quality-checker</b><small>flat · noisy · interpolated</small></div>
+            <div class="edge"><small>clean</small></div>
+            <div class="node key mine"><b>workload-service</b><small>FFT · β/(α+θ) · baseline</small></div>
+          </div>
+          <div class="flow">
+            <div class="node mine"><b>alert-service</b><small>15 s high · 5 s poor signal</small></div>
+            <div class="edge"><small>alerts</small></div>
+            <div class="node mine"><b>storage-service</b><small>the only writer</small></div>
+            <div class="edge"><small>SQL</small></div>
+            <div class="node"><b>eeg-db</b><small>PostgreSQL 16 · 1 Gi volume</small></div>
+            <div class="edge"><small>SQL</small></div>
+            <div class="node mine"><b>api-service</b><small>FastAPI · /api/*</small></div>
+            <div class="edge"><small>REST</small></div>
+            <div class="node mine"><b>dashboard</b><small>nginx · Chart.js · HTTPS</small></div>
+          </div>
+        </div>
+        <div class="prose">
+          <h3>Signal processing</h3>
+          <ul>
+            <li><strong>Quality checker:</strong> one-second windows per session. A channel whose standard deviation is under 1 µV is flat, over 150 µV is noisy, and a window with more than 20% interpolated samples is marked bad.</li>
+            <li><strong>Workload service:</strong> two-second windows on the good channels only, Hann window and FFT, relative power in theta (4–8 Hz), alpha (8–13 Hz) and beta (13–30 Hz).</li>
+            <li>The engagement index β/(α+θ) is smoothed over 10 seconds and compared with the session's first 60 seconds as a z-score, then mapped to a 0–100 index where 50 is the person's own baseline.</li>
+            <li>With fewer than 4 usable channels the level is reported as <code>unknown</code> instead of a wrong value.</li>
+          </ul>
+          <h3>Deployment</h3>
+          <ul>
+            <li><strong>Locally:</strong> <code>docker compose up</code> starts all nine containers; the dashboard is on port 8080 and the API docs on 8000.</li>
+            <li><strong>On Rahti:</strong> one manifest, <code>eeg-stack.yaml</code>, creates everything. The broker route uses <strong>TLS passthrough on port 443</strong>, so the encrypted MQTT connection goes straight to Mosquitto; the dashboard route is normal HTTPS.</li>
+            <li>Images are published on Docker Hub, run as a non-root user, and passwords and certificates are stored as OpenShift Secrets.</li>
+          </ul>
+        </div>
+        <figure class="shot wide">
+          <div class="term">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>workload-service/workload.py</span></div>
+<pre><span class="t-key">def</span> classify(state, engagement):
+    state.recent = (state.recent + [engagement])[-SMOOTH_S:]   <span class="t-dim"># 10 s smoothing</span>
+    smoothed = float(np.mean(state.recent))
+    <span class="t-key">if</span> state.mean <span class="t-key">is</span> None:                                   <span class="t-dim"># still learning the baseline</span>
+        state.baseline.append(smoothed)
+        <span class="t-key">if</span> len(state.baseline) &gt;= BASELINE_S:                <span class="t-dim"># first 60 s</span>
+            state.mean = float(np.mean(state.baseline))
+            state.std = max(float(np.std(state.baseline)), 0.05 * state.mean, 1e-6)
+        <span class="t-key">return</span> <span class="t-str">"calibrating"</span>, None, 50.0
+    z = (smoothed - state.mean) / state.std
+    index = float(50 + 50 * np.tanh(z / 2.5))               <span class="t-dim"># 50 = own baseline</span>
+    level = <span class="t-str">"high"</span> <span class="t-key">if</span> z &gt;= HIGH_Z <span class="t-key">else</span> <span class="t-str">"low"</span> <span class="t-key">if</span> z &lt;= LOW_Z <span class="t-key">else</span> <span class="t-str">"medium"</span>
+    <span class="t-key">return</span> level, round(z, 3), round(index, 1)</pre>
+          </div>
+          <figcaption><b>Workload relative to the person, not a fixed threshold.</b> EEG levels differ between people and headset fittings, so each session is compared with its own start. (Comments added and the level check shortened.)</figcaption>
+        </figure>
+        <div class="kpis">
+          <div class="kpi"><b>9</b><span>containers: broker, database and seven services of my own</span></div>
+          <div class="kpi"><b>3</b><span>ways of communicating: MQTT publish/subscribe, REST and SQL</span></div>
+          <div class="kpi"><b>1</b><span>manifest deploys the whole stack to Rahti</span></div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="visuals" aria-labelledby="h-visuals">
+        <h2 id="h-visuals">Architecture &amp; dashboard</h2>
+        <div class="prose">
+          <p>The dashboard asks the API every two seconds. It shows the current level and index, engagement, signal quality, the workload index over the last three minutes coloured by level, which channels were bad in the latest second, the time spent at each level and the alerts. Session <code>MWR-24-18</code> has large movement artifacts, so it shows bad channels and poor-signal alerts.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot wide">
+            <div class="frame frame-sm"><div class="frame-media natural"><img src="../assets/projects/eeg-workload/architecture.webp" width="1660" height="878" loading="lazy" alt="Architecture diagram: the EEG dataset and an eeg-replayer on the local computer send data over MQTT with TLS on route port 443 to eeg-broker on Rahti. The quality-checker, workload-service, alert-service and storage-service subscribe to the broker. storage-service writes to PostgreSQL, api-service reads it, and the dashboard calls the API over HTTPS. alert-service can post to a Discord or Slack webhook." data-label="Architecture: laptop, Rahti and third parties" data-zoom></div></div>
+            <figcaption><b>Architecture.</b> Blue boxes are my own services, green ones are configured off-the-shelf images. The whole stack also runs locally with <code>docker-compose.yml</code>.</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <div class="frame frame-sm"><div class="frame-media natural"><img src="../assets/projects/eeg-workload/dashboard.webp" width="1440" height="1180" loading="lazy" alt="Full EEG Workload Monitor dashboard on Rahti: summary tiles, a workload index chart, a channel quality grid with all 14 channels good, time per level, relative theta, alpha and beta band power, alerts for high workload and poor signal, and a signal quality score chart" data-label="The full dashboard on Rahti" data-zoom></div></div>
+            <figcaption><b>The dashboard on Rahti.</b> Captured from the deployed system, showing results stored from earlier replays (no session was streaming at the time).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section" id="decisions" aria-labelledby="h-decisions">
+        <h2 id="h-decisions">Challenges &amp; decisions</h2>
+        <div class="decisions">
+          <article class="decision">
+            <h3>How should the services talk to each other?</h3>
+            <dl>
+              <div><dt>Challenge</dt><dd>Services that call each other directly have to know about each other, so stopping one can break the rest.</dd></div>
+              <div><dt>Decision</dt><dd>MQTT publish/subscribe between the processing services, REST only for reading stored results, and one writer and one reader for the database.</dd></div>
+              <div><dt>Result</dt><dd>In the demo I stop the workload service: the replayer and quality checker keep running, and after a restart it reconnects, learns the baseline again and the dashboard continues.</dd></div>
+            </dl>
+          </article>
+          <article class="decision">
+            <h3>Bad channels would distort the workload</h3>
+            <dl>
+              <div><dt>Challenge</dt><dd>Movement artifacts and loose electrodes change band power a lot. Normal one-second variation is about 10–25 µV, but session <code>MWR-24-18</code> goes over 2000 µV.</dd></div>
+              <div><dt>Decision</dt><dd>Check quality first, every second, with thresholds chosen from the data (1 µV flat, 150 µV noisy), and report <code>unknown</code> when too few channels are left.</dd></div>
+            </dl>
+          </article>
+          <article class="decision">
+            <h3>No labels, and a level that changed every second</h3>
+            <dl>
+              <div><dt>Challenge</dt><dd>The dataset has no workload scores, and without smoothing the level changed almost every second: the longest "high" period in testing was 3 seconds, which made "sustained high workload" alerts meaningless.</dd></div>
+              <div><dt>Decision</dt><dd>An established engagement measure that needs only band powers, a personal baseline instead of fixed thresholds, and 10-second smoothing. Alert durations use EEG timestamps, so they behave the same at any replay speed.</dd></div>
+            </dl>
+          </article>
+          <article class="decision">
+            <h3>Getting it to run on OpenShift</h3>
+            <dl>
+              <div><dt>Challenge</dt><dd>Rahti runs containers with a random user ID, and MQTT is not HTTP, so it can't go through a normal web route.</dd></div>
+              <div><dt>Decision</dt><dd>Images that run as non-root (including the sclorg PostgreSQL image), and a TLS passthrough route on port 443 for the broker. Inside the cluster the services use plain MQTT on port 1883.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="cs-section" id="results" aria-labelledby="h-results">
+        <h2 id="h-results">Results &amp; lessons</h2>
+        <div class="kpis">
+          <div class="kpi"><b>2</b><span>deployments from the same images: fully local, or laptop + Rahti</span></div>
+          <div class="kpi"><b>8</b><span>pods on Rahti, with the replayer streaming from the laptop over TLS</span></div>
+          <div class="kpi"><b>6</b><span>REST endpoints for sessions, workload, quality, summaries and alerts</span></div>
+        </div>
+        <div class="callout"><b>Data note</b>The workload level is relative to each person's own start, not checked against what participants reported, because the dataset's NASA-TLX scores were not included. "High" means high compared with the first 60 seconds.</div>
+        <div class="prose">
+          <h3>What I learned</h3>
+          <ul>
+            <li>Loose coupling is easy to claim and easy to show: stopping a service on camera and watching the rest carry on was the best test of the design.</li>
+            <li>Look at the data before choosing thresholds. It also showed that two pairs of sessions are the same recording with an offset, so the dataset really has four different recordings.</li>
+            <li>Moving to OpenShift is mostly about details that don't matter locally: user IDs, routes for non-HTTP traffic and where secrets live.</li>
+          </ul>
+          <h3>What I'd improve next</h3>
+          <ul>
+            <li>Keep secrets only in Rahti. The TLS key and database password are in the course repository so the project runs out of the box.</li>
+            <li>Move per-session state out of memory so the processing services can run more than one replica, and push updates to the dashboard instead of polling.</li>
+            <li>Validate the levels against self-reported workload when labelled data is available.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="next" aria-label="More projects">
+        <a href="green-lean-copilot.html"><span>← Previous</span><b>Green Lean Copilot</b></a>
+        <a class="to-next" href="stakes.html"><span>Next project →</span><b>Stakes by Kaleva</b></a>
+      </nav>
+      <div class="cs-end"><a class="btn back-btn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</a></div>
+    </div>
+</main>
+</div>
+
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> Arkar Myint Myat · Oulu, Finland</span>
+    <nav aria-label="Footer"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a><a href="../assets/cv/Arkar_Myint_Myat_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+  </div>
+</footer>
+</body>
+</html>

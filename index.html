@@ -183,7 +183,33 @@
         </div>
       </article>
 
-      <!-- 02 Stakes -->
+      <!-- 02 EEG Workload Monitor -->
+      <article class="feature" aria-labelledby="f-eeg">
+        <a class="feature-media" href="projects/eeg-workload.html" tabindex="-1" aria-hidden="true">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>eeg-dashboard · rahtiapp.fi</span></div>
+            <div class="frame-media"><img src="assets/projects/eeg-workload/cover.webp" width="1600" height="900" loading="lazy" alt="EEG Workload Monitor dashboard on Rahti: workload level, workload index, engagement and signal quality tiles, a workload chart coloured by level, a grid of 14 EEG channels and alerts" data-label="Cover: the live dashboard on Rahti"></div>
+          </div>
+        </a>
+        <div class="feature-body">
+          <div class="feature-top"><span class="badge">Cloud · Microservices</span></div>
+          <h3 id="f-eeg"><a href="projects/eeg-workload.html">EEG Workload Monitor</a></h3>
+          <p class="feature-summary">Nine Docker microservices stream EEG over TLS-encrypted MQTT, check signal quality, estimate mental workload in real time and show it on a live dashboard.</p>
+          <dl class="facts">
+            <div class="fact"><dt>My role</dt><dd>Individual project: architecture, seven of the nine services, and the Docker Compose and OpenShift deployment.</dd></div>
+            <div class="fact"><dt>Built with</dt><dd><ul class="tags"><li class="tag">Docker</li><li class="tag">OpenShift</li><li class="tag">MQTT</li><li class="tag">FastAPI</li><li class="tag">PostgreSQL</li></ul></dd></div>
+            <div class="fact"><dt>Result</dt><dd>Runs locally with <strong>Docker Compose</strong> and on <strong>CSC Rahti</strong> (OpenShift); any service can be restarted without touching the others.</dd></div>
+            <div class="fact"><dt>Team</dt><dd>Individual project, Nov – Dec 2026</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="projects/eeg-workload.html">View Case Study</a>
+            <a class="btn" href="https://eeg-dashboard-amyintmy.2.rahtiapp.fi/" target="_blank" rel="noopener">Live Dashboard <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 Stakes -->
       <article class="feature" aria-labelledby="f-stakes">
         <a class="feature-media" href="projects/stakes.html" tabindex="-1" aria-hidden="true">
           <div class="frame">
@@ -209,7 +235,7 @@
         </div>
       </article>
 
-      <!-- 03 ML-KEM -->
+      <!-- 04 ML-KEM -->
       <article class="feature" aria-labelledby="f-mlkem">
         <a class="feature-media" href="projects/ml-kem.html" tabindex="-1" aria-hidden="true">
           <div class="frame">
@@ -233,7 +259,7 @@
         </div>
       </article>
 
-      <!-- 04 Transformer -->
+      <!-- 05 Transformer -->
       <article class="feature" aria-labelledby="f-transformer">
         <a class="feature-media" href="projects/transformer.html" tabindex="-1" aria-hidden="true">
           <div class="frame">
@@ -257,7 +283,7 @@
         </div>
       </article>
 
-      <!-- 05 MigraineMSense -->
+      <!-- 06 MigraineMSense -->
       <article class="feature" aria-labelledby="f-migraine">
         <a class="feature-media" href="projects/migrainemsense.html" tabindex="-1" aria-hidden="true">
           <div class="frame">
@@ -281,23 +307,38 @@
           </div>
         </div>
       </article>
+
+      <!-- 07 Shared Intelligence Twin -->
+      <article class="feature" aria-labelledby="f-twin">
+        <a class="feature-media" href="projects/shared-twin.html" tabindex="-1" aria-hidden="true">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>shared-intelligence-twin · architecture</span></div>
+            <div class="frame-media"><img src="assets/projects/shared-twin/thumb.webp" width="940" height="529" loading="lazy" alt="Architecture of the Shared Intelligence Twin: Raspberry Pi sensor nodes from three groups publish over MQTT to a Jetson Nano orchestrator running a local Qwen 2.5 model and a live dashboard" data-label="Cover: system architecture"></div>
+          </div>
+        </a>
+        <div class="feature-body">
+          <div class="feature-top"><span class="badge">Edge AI · IoT</span></div>
+          <h3 id="f-twin"><a href="projects/shared-twin.html">Shared Intelligence Twin</a></h3>
+          <p class="feature-summary">A group digital twin: Raspberry Pi sensor nodes from three groups send occupancy data over MQTT to a Jetson Nano, which combines it by majority vote and classifies it with a small local LLM.</p>
+          <dl class="facts">
+            <div class="fact"><dt>My role</dt><dd>The Jetson Nano orchestrator, the local LLM and the two-way MQTT messaging between the nodes and the Jetson.</dd></div>
+            <div class="fact"><dt>Built with</dt><dd><ul class="tags"><li class="tag">Python</li><li class="tag">MQTT</li><li class="tag">Jetson Nano</li><li class="tag">Ollama</li><li class="tag">Raspberry Pi</li></ul></dd></div>
+            <div class="fact"><dt>Result</dt><dd>Chose <strong>Qwen 2.5 (1.5B)</strong> after comparing small LLMs on the Jetson Nano.</dd></div>
+            <div class="fact"><dt>Team</dt><dd>Team project, summer school (Aug 2025)</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="projects/shared-twin.html">View Case Study</a>
+            <a class="btn" href="https://youtube.com/shorts/eJ0lfCLQUds" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://github.com/Arkar-MyintMyat/summer_school_pi" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="more-head">
       <h3>More projects</h3>
     </div>
     <div class="grid-3">
-      <article class="pcard">
-        <div class="frame frame-sm"><div class="frame-media"><img src="assets/projects/eeg-workload/thumb.webp" width="940" height="529" loading="lazy" alt="Architecture of the EEG Workload Monitor: an EEG replayer sends data over MQTT with TLS to a broker on Rahti, where quality, workload, alert, storage, API and dashboard services process it" data-label="Thumbnail: EEG Workload Monitor architecture"></div></div>
-        <div class="pcard-body">
-          <div class="pcard-top"><span>Cloud · Microservices</span></div>
-          <h4><a href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">EEG Workload Monitor</a></h4>
-          <p>Nine Docker microservices stream EEG over TLS-encrypted MQTT, check signal quality, estimate mental workload in real time and show it on a live dashboard.</p>
-          <p class="result">Runs locally with <b>Docker Compose</b> and on <b>CSC Rahti</b> (OpenShift)</p>
-          <div class="pcard-foot"><ul class="tags"><li class="tag">Docker</li><li class="tag">OpenShift</li><li class="tag">MQTT</li><li class="tag">FastAPI</li><li class="tag">PostgreSQL</li></ul>
-            <div class="links"><a href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">Demo ↗</a></div></div>
-        </div>
-      </article>
       <article class="pcard">
         <div class="frame frame-sm"><div class="frame-media"><img src="assets/projects/heart-disease/thumb.webp" width="940" height="529" loading="lazy" alt="SHAP beeswarm plot: ca, cp, thal and oldpeak have the largest effect on the disease prediction" data-label="Thumbnail: SHAP beeswarm, top features"></div></div>
         <div class="pcard-body">
@@ -307,17 +348,6 @@
           <p class="result"><b>0.950</b> ROC-AUC · <b>90.5%</b> recall (test set)</p>
           <div class="pcard-foot"><ul class="tags"><li class="tag">scikit-learn</li><li class="tag">SHAP</li><li class="tag">LIME</li></ul>
             <div class="links"><a href="https://oulurepo.oulu.fi/handle/10024/63492" target="_blank" rel="noopener">Thesis ↗</a><a href="https://github.com/Arkar-MyintMyat/Heartdisease_riskprediction_experiment" target="_blank" rel="noopener">GitHub ↗</a></div></div>
-        </div>
-      </article>
-      <article class="pcard">
-        <div class="frame frame-sm"><div class="frame-media"><img src="assets/projects/shared-twin/thumb.webp" width="940" height="529" loading="lazy" alt="Architecture of the Shared Intelligence Twin: Raspberry Pi sensor nodes from three groups publish over MQTT to a Jetson Nano orchestrator running a local Qwen 2.5 model and a live dashboard" data-label="Thumbnail: Shared Intelligence Twin architecture"></div></div>
-        <div class="pcard-body">
-          <div class="pcard-top"><span>Edge AI · IoT</span></div>
-          <h4><a href="https://youtube.com/shorts/eJ0lfCLQUds" target="_blank" rel="noopener">Shared Intelligence Twin</a></h4>
-          <p>A group digital twin: Raspberry Pi sensor nodes from three groups send occupancy data over MQTT to a Jetson Nano, which combines it by majority vote and classifies it with a small local LLM.</p>
-          <p class="result">Chose <b>Qwen 2.5 (1.5B)</b> after comparing small LLMs on the Jetson Nano</p>
-          <div class="pcard-foot"><ul class="tags"><li class="tag">Python</li><li class="tag">MQTT</li><li class="tag">Jetson Nano</li><li class="tag">Ollama</li></ul>
-            <div class="links"><a href="https://youtube.com/shorts/eJ0lfCLQUds" target="_blank" rel="noopener">Demo ↗</a></div></div>
         </div>
       </article>
       <article class="pcard">

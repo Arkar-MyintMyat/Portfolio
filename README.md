@@ -2,7 +2,7 @@
 
 ![Arkar Myint Myat: Software Engineering, University of Oulu](assets/og-image.png)
 
-My personal portfolio. I'm a software engineering student at the University of Oulu, working on backend systems, applied AI/ML and security. The site presents seven projects, each with its own case study covering the problem, my contribution, the technical decisions and the results.
+My personal portfolio. I'm a software engineering student at the University of Oulu, working on backend systems, applied AI/ML and security. The site presents nine projects, each with its own case study covering the problem, my contribution, the technical decisions and the results.
 
 **Live site:** [arkar-myint-myat.vercel.app](https://arkar-myint-myat.vercel.app)
 
@@ -10,12 +10,14 @@ My personal portfolio. I'm a software engineering student at the University of O
 
 | Project | Area | Highlights |
 |---|---|---|
-| [Stakes by Kaleva](projects/stakes.html) | Full stack · AI | 2nd place at JunctionX Oulu 2026. Season simulation after every goal; AI stories checked by code |
 | [Green Lean Copilot](projects/green-lean-copilot.html) | Agentic AI | Seven agents turn factory IoT data into a lean and energy plan; every figure checked by code |
+| [EEG Workload Monitor](projects/eeg-workload.html) | Cloud · Microservices | Nine Docker services over TLS MQTT; runs locally and on CSC Rahti (OpenShift) |
+| [Stakes by Kaleva](projects/stakes.html) | Full stack · AI | 2nd place at JunctionX Oulu 2026. Season simulation after every goal; AI stories checked by code |
 | [ML-KEM Legacy Modernization](projects/ml-kem.html) | Security · Backend | Post-quantum key establishment for a legacy IoT system; 142 automated tests |
 | [Transformer from Scratch](projects/transformer.html) | AI / ML | "Attention Is All You Need" in plain PyTorch, English → Burmese |
-| [Explainable Heart Disease Risk](projects/heart-disease.html) | Machine learning | Bachelor's thesis: SHAP and LIME; 0.950 ROC-AUC |
 | [MigraineMSense](projects/migrainemsense.html) | Mobile · AI/ML | LSTM next-hour risk forecast in a React Native app |
+| [Shared Intelligence Twin](projects/shared-twin.html) | Edge AI · IoT | Raspberry Pi nodes and a Jetson Nano over two-way MQTT; local Qwen 2.5 (1.5B) |
+| [Explainable Heart Disease Risk](projects/heart-disease.html) | Machine learning | Bachelor's thesis: SHAP and LIME; 0.950 ROC-AUC |
 | [King of Cards](projects/king-of-cards.html) | Game development | Unity game released on Steam |
 
 ## Built with
