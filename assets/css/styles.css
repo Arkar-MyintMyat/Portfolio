@@ -153,8 +153,8 @@ code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:
 }
 .btn:hover{text-decoration:none;border-color:var(--accent-line)}
 .btn svg{width:1rem;height:1rem;flex:none}
-.btn-primary{background:var(--accent);border-color:transparent;color:var(--on-accent)}
-.btn-primary:hover{background:var(--accent-strong);border-color:transparent}
+.btn-primary{background:var(--text);border-color:transparent;color:var(--bg)}
+.btn-primary:hover{background:color-mix(in srgb, var(--text) 82%, var(--bg));border-color:transparent}
 
 .btn-sm{min-height:2.25rem;padding:0 .85rem;font-size:.8125rem}
 .btn-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
@@ -164,13 +164,9 @@ code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:
   display:inline-flex;align-items:center;font-family:var(--mono);font-size:.72rem;line-height:1;
   color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.4rem .55rem;white-space:nowrap;
 }
-.badge{
-  display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.72rem;font-weight:500;line-height:1;
-  color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.38rem .6rem;white-space:nowrap;
-}
-.badge-win{color:var(--text)}
-.badge-win svg{color:var(--win)}
-.badge svg{width:.85rem;height:.85rem}
+.badge{display:inline;font-size:.8rem;font-weight:500;color:var(--text-3);background:none;border:0;padding:0;white-space:nowrap}
+.badge-win{color:var(--win)}
+.badge + .badge::before{content:"·";margin-right:.5rem;color:var(--text-3)}
 
 /* 5. Navigation ------------------------------------------------------------ */
 .nav{
@@ -221,7 +217,6 @@ code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:
 
 .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;color:var(--text-2);font-size:var(--fs-sm)}
 .hero-meta span{display:inline-flex;align-items:center;gap:.4rem}
-.hero-meta svg{width:1rem;height:1rem;color:var(--text-3)}
 .hero h1{font-size:var(--fs-4xl);font-weight:700;letter-spacing:-.04em;line-height:1.02}
 .hero-headline{font-size:clamp(1.35rem, 2.6vw, 1.85rem);font-weight:600;letter-spacing:-.025em;line-height:1.25;max-width:34rem;color:var(--text);text-wrap:balance}
 .hero-headline .accent{color:var(--accent)}
@@ -230,8 +225,8 @@ code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:
 
 .term{border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow);overflow:hidden;font-family:var(--mono);font-size:.8rem}
 .term-bar{display:flex;align-items:center;gap:.4rem;padding:.7rem .9rem;border-bottom:1px solid var(--line);background:var(--surface-2)}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}
-.term-bar span{margin-left:.6rem;color:var(--text-3);font-size:.72rem}
+.term-bar i{display:none}
+.term-bar span{margin-left:0;color:var(--text-3);font-size:.72rem}
 .term pre{margin:0;padding:1.1rem 1.2rem 1.25rem;overflow-x:auto;line-height:1.8;color:var(--text);white-space:pre}
 .t-prompt{color:var(--accent)} .t-key{color:var(--accent-strong)} .t-str{color:var(--win)} .t-dim{color:var(--text-3)}
 
@@ -250,12 +245,12 @@ code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:
 
 /* 7. Project frames (screenshot slots) ------------------------------------- */
 .frame{
-  position:relative;margin:0;border-radius:var(--radius-lg);overflow:hidden;
+  position:relative;margin:0;border-radius:var(--radius);overflow:hidden;
   border:1px solid var(--line-strong);background:var(--surface-2);box-shadow:var(--shadow);
 }
 .frame-bar{display:flex;align-items:center;gap:.35rem;height:1.9rem;padding:0 .8rem;border-bottom:1px solid var(--line);background:var(--surface)}
-.frame-bar i{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
-.frame-bar span{margin-left:.5rem;font-family:var(--mono);font-size:.66rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame-bar i{display:none}
+.frame-bar span{margin-left:0;font-family:var(--mono);font-size:.66rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame-media{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden}
 .frame-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .frame-media img[data-zoom]{cursor:zoom-in}
@@ -292,7 +287,7 @@ figure.shot figcaption b{color:var(--text-2);font-weight:600}
 .feature-media:hover .frame-media img{transform:scale(1.025)}
 .feature-media:hover .frame{border-color:var(--accent-line)}
 .feature-body{display:grid;gap:var(--space-4);align-content:start}
-.feature-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.feature-top{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem}
 
 .feature h3{font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.03em}
 .feature h3 a{color:inherit}
@@ -498,7 +493,7 @@ details.table-toggle summary:hover{color:var(--text)}
 .node b{font-size:.84rem;font-weight:600;line-height:1.3}
 .node small{font-family:var(--mono);font-size:.68rem;color:var(--text-3);line-height:1.4}
 .node.key{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-bg)}
-.node.mine::after{content:"my work";justify-self:start;margin-top:.35rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent-line);border-radius:999px;padding:.12rem .45rem}
+.node.mine::after{content:"my work";justify-self:start;margin-top:.35rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;color:var(--accent)}
 .edge{flex:0 0 auto;display:grid;place-items:center;align-content:center;gap:.1rem;padding:0 .45rem;min-width:2.2rem;text-align:center}
 .edge::before{content:"→";color:var(--text-3);font-family:var(--mono);font-size:.9rem;line-height:1}
 .edge small{font-family:var(--mono);font-size:.6rem;color:var(--accent);line-height:1.25;max-width:7.5rem}
@@ -559,10 +554,12 @@ html.smooth-scroll{scroll-behavior:smooth}
 
 /* page atmosphere */
 
-/* floating glass navigation */
+/* floating navigation: clear at the top, a bar once the page scrolls */
 .nav{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;padding-top:.6rem}
 .nav-shell{position:relative;display:flex;align-items:center;gap:var(--space-5);height:3.5rem;padding:0 .5rem 0 .75rem;
-  border:1px solid var(--line);border-radius:16px;background:var(--glass);box-shadow:var(--shadow-sm);
+  border:1px solid transparent;border-radius:16px;background:transparent;box-shadow:none;
+  transition:background-color .25s ease, border-color .25s ease, box-shadow .25s ease}
+.nav.is-scrolled .nav-shell{border-color:var(--line);background:var(--glass);box-shadow:var(--shadow-sm);
   -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
 .brand{font-size:1rem}
 .nav-links a[aria-current="page"]{background:var(--accent-bg);color:var(--accent)}
@@ -588,17 +585,14 @@ html.smooth-scroll{scroll-behavior:smooth}
 .proof b{color:var(--text);font-size:1.5rem;font-weight:700;justify-self:start}
 @media (max-width:900px){.proof li:nth-child(3){border-left:1px solid var(--line)}.proof li:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* screenshot stages: each featured project sits on a neutral panel */
-.feature-media{border-radius:24px;padding:clamp(12px, 2.4vw, 28px);border:1px solid var(--line);
-  background:var(--surface-2);box-shadow:var(--shadow-sm)}
-.feature-media .frame{box-shadow:0 30px 60px -30px rgba(15,23,60,.45)}
+/* project screenshots sit directly on the page */
+.feature-media .frame{box-shadow:var(--shadow-sm)}
 .pcard .frame-media{background:var(--surface-2)}
 
 /* cards get real depth in both themes */
 .pcard,.skill,.kpi,.role-card,.decision,.chart,.table-wrap,.features-list li,.langs div,.next a,.cs-meta,.diagram{box-shadow:var(--shadow-sm)}
 .kpi.win b{color:var(--win)}
 .cs-meta{background:var(--surface)}
-.badge{box-shadow:var(--shadow-sm)}
 
 .cs-section > h2 .n{display:inline-grid;place-items:center;min-width:2rem;height:2rem;border-radius:9px;background:var(--accent-bg);border:1px solid var(--accent-line);font-size:.75rem}
 
@@ -681,7 +675,7 @@ html,body{overflow-x:clip}
 .timeline .when,.pcard-top{font-size:.8rem;font-weight:500}
 .role-card h3{font-size:var(--fs-sm);font-weight:600}
 
-.badge{font-size:.75rem;font-weight:600}
+.badge{font-size:.8rem;font-weight:500}
 
 /* tighter vertical rhythm on the homepage */
 .section{padding-block:var(--space-8) 0}
@@ -689,7 +683,6 @@ html,body{overflow-x:clip}
 .featured{gap:var(--space-8)}
 .feature{gap:var(--space-6)}
 .feature-lead{gap:var(--space-5)}
-.feature-media{padding:clamp(10px, 1.8vw, 20px)}
 .feature-body{gap:var(--space-3)}
 .feature .facts{padding:var(--space-3) 0;gap:var(--space-2)}
 .more-head{margin:var(--space-8) 0 var(--space-5)}
@@ -815,3 +808,18 @@ html,body{overflow-x:clip}
 }
 .cs-content > .next{margin-top:0}
 .cs-end{display:flex;justify-content:center;margin-top:calc(var(--space-9) * -1 + var(--space-5))}
+
+/* 21. Entry animation and portrait parallax -----------------------------------
+   The intro and the case-study header fade in once, in order. Both effects are off
+   for visitors who prefer reduced motion; without JavaScript nothing is hidden. */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .js .side-inner > *,.js .cs-hero-head > *,.js .cs-hero > .tldr,.js .cs-hero > .cs-meta,.js .cs-hero > .shot{
+    animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .js .side-inner > :nth-child(2),.js .cs-hero-head > :nth-child(2){animation-delay:.08s}
+  .js .side-inner > :nth-child(3),.js .cs-hero-head > :nth-child(3){animation-delay:.16s}
+  .js .side-inner > :nth-child(4),.js .cs-hero-head > :nth-child(4),.js .cs-hero > .tldr{animation-delay:.24s}
+  .js .side-inner > :nth-child(5),.js .cs-hero > .cs-meta{animation-delay:.32s}
+  .js .side-inner > :nth-child(n+6),.js .cs-hero > .shot{animation-delay:.4s}
+  .portrait img{transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+}
