@@ -11,6 +11,10 @@
 <meta property="og:description" content="Case study: nine Docker microservices that stream EEG over TLS-encrypted MQTT, check signal quality, estimate mental workload in real time and show it on a live dashboard, running locally and on CSC Rahti (OpenShift).">
 <meta property="og:url" content="https://arkar-myint-myat.vercel.app/projects/eeg-workload.html">
 <meta property="og:image" content="https://arkar-myint-myat.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arkar Myint Myat, Software Engineering at the University of Oulu">
+<meta property="og:site_name" content="Arkar Myint Myat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237ea6ff'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2308111f'%3EAM%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -91,9 +95,8 @@
 
   <header class="cs-hero">
     <div class="cs-hero-head">
-      <div class="feature-top"><span class="badge">Cloud · Microservices</span><span class="badge">Course project · Software-Defined Systems</span></div>
       <h1>EEG Workload Monitor</h1>
-      <p class="lede">A microservice system that streams EEG recordings of software engineers, checks the signal quality every second, estimates mental workload in real time, raises alerts and shows everything on a live dashboard. It runs fully on one machine with Docker Compose, or split between a laptop (the EEG source) and CSC Rahti, an OpenShift cloud.</p>
+      <p class="lede">A microservice system that streams EEG recordings, checks signal quality every second, estimates mental workload in real time and shows it on a live dashboard. It runs on one machine with Docker Compose or on CSC Rahti, an OpenShift cloud.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://eeg-dashboard-amyintmy.2.rahtiapp.fi/" target="_blank" rel="noopener">Live Dashboard <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://youtu.be/-KclbkTVIeE" target="_blank" rel="noopener">Video Demo <span aria-hidden="true">↗</span></a>
@@ -106,14 +109,14 @@
     </dl>
     <dl class="cs-meta">
       <div><dt>My role</dt><dd>Design, all seven services, Docker and Rahti deployment</dd></div>
-      <div><dt>Team</dt><dd>Individual project</dd></div>
+      <div><dt>Team</dt><dd>Individual project · Software-Defined Systems course</dd></div>
       <div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div>
       <div><dt>Stack</dt><dd>Python, MQTT (Mosquitto), NumPy, FastAPI, PostgreSQL, nginx, Docker, OpenShift</dd></div>
     </dl>
     <figure class="shot">
       <div class="frame">
         <div class="frame-bar"><i></i><i></i><i></i><span>eeg-dashboard-amyintmy.2.rahtiapp.fi</span></div>
-        <div class="frame-media"><img src="../assets/projects/eeg-workload/cover.webp" width="1600" height="900" alt="EEG Workload Monitor dashboard on Rahti: workload level low, workload index 10, engagement 0.403, signal quality 100%, a workload index chart coloured by level, a grid of 14 EEG channels and a list of alerts" data-label="Hero: the live dashboard running on Rahti" data-zoom></div>
+        <div class="frame-media"><img src="../assets/projects/eeg-workload/cover.webp" width="1600" height="900" fetchpriority="high" alt="EEG Workload Monitor dashboard on Rahti: workload level low, workload index 10, engagement 0.403, signal quality 100%, a workload index chart coloured by level, a grid of 14 EEG channels and a list of alerts" data-label="Hero: the live dashboard running on Rahti" data-zoom></div>
       </div>
     </figure>
   </header>

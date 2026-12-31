@@ -11,6 +11,10 @@
 <meta property="og:description" content="Case study: a shared digital twin where Raspberry Pi sensor nodes from three groups send occupancy data over MQTT to a Jetson Nano, which decides by majority vote and a local Qwen 2.5 model and sends commands back.">
 <meta property="og:url" content="https://arkar-myint-myat.vercel.app/projects/shared-twin.html">
 <meta property="og:image" content="https://arkar-myint-myat.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arkar Myint Myat, Software Engineering at the University of Oulu">
+<meta property="og:site_name" content="Arkar Myint Myat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237ea6ff'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2308111f'%3EAM%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -91,9 +95,8 @@
 
   <header class="cs-hero">
     <div class="cs-hero-head">
-      <div class="feature-top"><span class="badge">Edge AI · IoT</span><span class="badge">Summer school · team project</span></div>
       <h1>Shared Intelligence Twin</h1>
-      <p class="lede">A shared digital twin of a space, built by three groups. Each group's Raspberry Pi senses whether someone is there and publishes it over MQTT. A Jetson Nano combines all groups' readings by majority vote and a small language model running locally, then sends a decision back to every node, which shows it on an LED and a 7-segment display.</p>
+      <p class="lede">A shared digital twin of a space, built by three groups. Raspberry Pi nodes report over MQTT whether someone is there, and a Jetson Nano combines the readings by majority vote and a small local language model, then sends one decision back to every node.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://youtube.com/shorts/eJ0lfCLQUds" target="_blank" rel="noopener">Video Demo <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://github.com/Arkar-MyintMyat/summer_school_pi" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -113,7 +116,7 @@
     <figure class="shot">
       <div class="frame">
         <div class="frame-bar"><i></i><i></i><i></i><span>shared-intelligence-twin · architecture</span></div>
-        <div class="frame-media"><img src="../assets/projects/shared-twin/thumb.webp" width="940" height="529" alt="Architecture: Raspberry Pi 5 nodes from groups 1, 2 and 3, each with an ultrasonic and a PIR motion sensor, publish JSON over MQTT to a Mosquitto broker on group status and command topics. A Jetson Nano runs the orchestrator (presence patterns and majority vote), a local Qwen 2.5 1.5B model on Ollama, and a live dashboard with Flask charts and a 7-segment display." data-label="Hero: system architecture" data-zoom></div>
+        <div class="frame-media"><img src="../assets/projects/shared-twin/thumb.webp" width="940" height="529" fetchpriority="high" alt="Architecture: Raspberry Pi 5 nodes from groups 1, 2 and 3, each with an ultrasonic and a PIR motion sensor, publish JSON over MQTT to a Mosquitto broker on group status and command topics. A Jetson Nano runs the orchestrator (presence patterns and majority vote), a local Qwen 2.5 1.5B model on Ollama, and a live dashboard with Flask charts and a 7-segment display." data-label="Hero: system architecture" data-zoom></div>
       </div>
     </figure>
   </header>

@@ -11,6 +11,10 @@
 <meta property="og:description" content="Case study: the Attention Is All You Need Transformer rebuilt in plain PyTorch for English to Burmese translation, compared against nn.Transformer.">
 <meta property="og:url" content="https://arkar-myint-myat.vercel.app/projects/transformer.html">
 <meta property="og:image" content="https://arkar-myint-myat.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arkar Myint Myat, Software Engineering at the University of Oulu">
+<meta property="og:site_name" content="Arkar Myint Myat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237ea6ff'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2308111f'%3EAM%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -91,9 +95,8 @@
 
   <header class="cs-hero">
     <div class="cs-hero-head">
-      <div class="feature-top"><span class="badge">AI / ML</span><span class="badge">Research project</span></div>
       <h1>Transformer from Scratch</h1>
-      <p class="lede">The encoder-decoder model from "Attention Is All You Need" (Vaswani et al., 2017), built only from basic PyTorch parts and trained to translate English into Burmese. It doesn't use <code>nn.Transformer</code> or <code>nn.MultiheadAttention</code>, because those are what the project recreates.</p>
+      <p class="lede">The encoder-decoder model from "Attention Is All You Need" (Vaswani et al., 2017), built from basic PyTorch parts without <code>nn.Transformer</code> and trained to translate English into Burmese.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://github.com/Arkar-MyintMyat/Transformer_Basic" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
@@ -105,14 +108,14 @@
     </dl>
     <dl class="cs-meta">
       <div><dt>My role</dt><dd>Design, implementation, data pipeline, evaluation</dd></div>
-      <div><dt>Team</dt><dd>Individual project</dd></div>
+      <div><dt>Team</dt><dd>Individual research project</dd></div>
       <div><dt>Timeline</dt><dd>10 Aug – 5 Sep 2026</dd></div>
       <div><dt>Stack</dt><dd>Python, PyTorch, custom BPE, Jupyter</dd></div>
     </dl>
     <figure class="shot">
       <div class="frame">
         <div class="frame-bar"><i></i><i></i><i></i><span>python translate.py --attention</span></div>
-        <div class="frame-media contain"><img src="../assets/projects/transformer/cover.webp" width="1600" height="900" alt="Cross-attention map showing English to Burmese word alignment" data-label="Hero: attention map from translate.py --attention" data-zoom></div>
+        <div class="frame-media contain"><img src="../assets/projects/transformer/cover.webp" width="1600" height="900" fetchpriority="high" alt="Cross-attention map showing English to Burmese word alignment" data-label="Hero: attention map from translate.py --attention" data-zoom></div>
       </div>
     </figure>
   </header>
